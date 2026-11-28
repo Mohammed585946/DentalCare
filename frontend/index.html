@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DentalCare | إدارة العيادة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon">✚</div><div><strong>DentalCare</strong><small>Clinic dashboard</small></div></div>
+    <div class="side-label">القائمة الرئيسية</div>
+    <a class="nav-item active" href="#"><span>▦</span> لوحة التحكم</a>
+    <a class="nav-item" href="#appointments"><span>▤</span> الحجوزات</a>
+    <div class="sidebar-note"><div class="note-icon">✦</div><strong>يومك منظم</strong><p>تابع مواعيد المرضى وحالة كل حجز من مكان واحد.</p></div>
+    <div class="sidebar-footer"><span class="status-dot"></span> نظام إدارة العيادة</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">إدارة العيادة / لوحة التحكم</div><h1>صباح الخير، دكتور 👋</h1><p class="muted">إليك ملخص الحجوزات المسجلة في العيادة.</p></div>
+      <button class="primary-btn" id="openModal"><span>＋</span> إضافة حجز</button>
+    </header>
+
+    <section class="stats-grid">
+      <article class="stat-card"><div class="stat-top"><span>إجمالي الحجوزات</span><span class="stat-icon purple">▤</span></div><div class="stat-number" id="totalCount">—</div><div class="stat-foot">كل الحجوزات المسجلة</div></article>
+      <article class="stat-card"><div class="stat-top"><span>حجوزات اليوم</span><span class="stat-icon blue">◷</span></div><div class="stat-number" id="todayCount">—</div><div class="stat-foot">المواعيد المحددة لليوم</div></article>
+      <article class="stat-card"><div class="stat-top"><span>في انتظار التأكيد</span><span class="stat-icon orange">◌</span></div><div class="stat-number" id="pendingCount">—</div><div class="stat-foot">حجوزات تحتاج متابعة</div></article>
+      <article class="stat-card"><div class="stat-top"><span>الأطباء</span><span class="stat-icon green">♙</span></div><div class="stat-number" id="doctorCount">—</div><div class="stat-foot">الأطباء النشطون بالنظام</div></article>
+    </section>
+
+    <section class="panel" id="appointments">
+      <div class="panel-head"><div><h2>الحجوزات</h2><p class="muted">بيانات مباشرة من قاعدة البيانات عبر Django API</p></div><button class="ghost-btn" id="refreshBtn">↻ تحديث</button></div>
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="ابحث باسم المريض أو الطبيب..."></label>
+        <select id="statusFilter" aria-label="فلترة الحالة"><option value="">كل الحالات</option><option value="pending">في الانتظار</option><option value="confirmed">مؤكد</option><option value="completed">مكتمل</option><option value="cancelled">ملغي</option></select>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>المريض</th><th>الطبيب</th><th>التاريخ والوقت</th><th>رقم الهاتف</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="appointmentsBody"><tr><td colspan="6" class="empty">جاري تحميل الحجوزات...</td></tr></tbody></table></div>
+      <div class="table-bottom"><span id="resultCount">0 حجز</span><span>البيانات محفوظة على قاعدة بيانات Django</span></div>
+    </section>
+    <div id="toast" class="toast" role="status"></div>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <form class="modal" id="appointmentForm">
+      <div class="modal-head"><div><h2 id="modalTitle">إضافة حجز جديد</h2><p class="muted">املأ بيانات الحجز ثم احفظ.</p></div><button type="button" class="close-btn" id="closeModal">×</button></div>
+      <input type="hidden" id="appointmentId">
+      <div class="form-grid">
+        <label>اسم المريض<input id="patientName" required maxlength="120" placeholder="مثال: أحمد محمد"></label>
+        <label>رقم الهاتف<input id="patientPhone" required maxlength="30" placeholder="01xxxxxxxxx"></label>
+        <label>الطبيب<select id="doctorSelect" required><option value="">اختر الطبيب</option></select></label>
+        <label>الحالة<select id="appointmentStatus"><option value="pending">في الانتظار</option><option value="confirmed">مؤكد</option><option value="completed">مكتمل</option><option value="cancelled">ملغي</option></select></label>
+        <label>تاريخ الحجز<input type="date" id="appointmentDate" required></label>
+        <label>وقت الحجز<input type="time" id="appointmentTime" required></label>
+        <label class="full">سبب الزيارة<input id="appointmentReason" maxlength="250" placeholder="كشف، تنظيف، متابعة..."></label>
+      </div>
+      <div class="modal-actions"><button type="button" class="ghost-btn" id="cancelModal">إلغاء</button><button type="submit" class="primary-btn" id="saveBtn">حفظ الحجز</button></div>
+      <p class="form-error" id="formError"></p>
+    </form>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
