@@ -1,5 +1,9 @@
 # 🦷 Dental Clinic Management System
 
+![DentalCare live site](https://github.com/user-attachments/assets/a8271e0e-82d1-4a95-bf3b-3f99485faa2c)
+
+**Live demo:** https://dentalcare-zerox.vercel.app
+
 A Full-Stack Dental Clinic Management System designed to simplify clinic operations and improve the experience of both patients and administrators.
 
 The project consists of a **Django Backend** and a **Frontend Web Application**, connected through APIs to manage clinic data and operations.
@@ -54,7 +58,7 @@ DentalClinic/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Mohammed585946/DentalCare.git
+git clone https://github.com/mohammedhany01/DentalCare.git
 cd DentalCare
 ```
 
@@ -103,7 +107,7 @@ The frontend communicates with the Django backend through REST APIs to retrieve 
 
 Full-Stack Web Developer
 
-- GitHub: [Mohammed585946](https://github.com/Mohammed585946)
+- GitHub: [mohammedhany01](https://github.com/mohammedhany01)
 
 ---
 
