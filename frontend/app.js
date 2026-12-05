@@ -1,4 +1,6 @@
-const API = "http://127.0.0.1:8000/api";
+const API = ["localhost", "127.0.0.1", ""].includes(location.hostname)
+  ? "http://127.0.0.1:8000/api"
+  : "https://dentalcare-api-jcem.onrender.com/api";
 const $ = (id) => document.getElementById(id);
 const statusLabels = {
   pending: "في الانتظار",
