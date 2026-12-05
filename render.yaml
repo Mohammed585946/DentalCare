@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: dentalcare-api
+    runtime: python
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: gunicorn dental_backend.wsgi:application
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: dental_backend.settings_prod
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DB_SCHEMA
+        value: dental
+      - key: CORS_ORIGINS
+        value: https://dentalcare-zerox.vercel.app
+      # Connection string of an existing Render Postgres. Set it in the dashboard.
+      - key: DATABASE_URL
+        sync: false
